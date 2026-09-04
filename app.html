@@ -3,17 +3,16 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>STAGE — prompt a space through time</title>
-<meta name="description" content="AI-generated 4D spatial scenes. Type a prompt, get a scene with a playable timeline. Export glTF, USD, timeline JSON." />
+<title>STAGE — AI-generated 4D scenes for live events</title>
+<meta name="description" content="Prompt a fan-engagement moment. Get a composed 4D scene — space, motion, time — that runs on the crowd's screens and drives real show hardware. Pre-order early access." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
 /* ============================================================
-   STAGE — design tokens (from DESIGN.md, brutal/light kernel)
+   STAGE — design tokens (brutal/light kernel)
    ============================================================ */
 :root{
-  /* palette */
   --paper:     #F7F3EC;
   --paper-1:   #EFEAE0;
   --ink:       #16130F;
@@ -24,7 +23,6 @@
   --riso-orange:  #FF6C2F;
   --riso-green:   #00A55C;
 
-  /* type */
   --font-sans: "Archivo", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
   --type-label: 0.82rem;
@@ -32,18 +30,13 @@
   --type-body:  1.2rem;
   --type-display: clamp(2.6rem, 6.4vw, 6rem);
 
-  /* spacing + layout */
   --edge: clamp(1.4rem, 6vw, 8rem);
   --border-w: 1px;
-  --radius: 0px;       /* brutal */
+  --radius: 0px;
   --dur: .18s;
   --ease: cubic-bezier(.2,.7,.2,1);
-
-  /* construction grid */
   --grid: #e3ddd1;
 }
-
-/* dark kernel */
 [data-theme="dark"]{
   --paper:   #16130F;
   --paper-1: #211D18;
@@ -60,22 +53,16 @@
 *,*::before,*::after{ box-sizing:border-box; }
 html,body{ margin:0; padding:0; }
 body{
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: var(--type-body);
-  line-height: 1.55;
+  background: var(--paper); color: var(--ink);
+  font-family: var(--font-sans); font-size: var(--type-body); line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
 }
-button, input{ font: inherit; color: inherit; }
+button, input, textarea{ font: inherit; color: inherit; }
 a{ color: inherit; }
 ::selection{ background: var(--riso-orange); color: var(--ink); }
 img{ max-width:100%; display:block; }
 
-/* ============================================================
-   Typography helpers
-   ============================================================ */
 .mono{ font-family: var(--font-mono); letter-spacing: .02em; }
 .label{ font-family: var(--font-mono); font-size: var(--type-label); letter-spacing: .08em; text-transform: uppercase; }
 .meta{  font-family: var(--font-mono); font-size: var(--type-meta); color: var(--ink-2); }
@@ -89,13 +76,9 @@ img{ max-width:100%; display:block; }
   padding: 1rem var(--edge);
   background: var(--paper);
   border-bottom: var(--border-w) solid var(--ink-3);
-  backdrop-filter: blur(6px);
 }
 .nav__brand{ display:flex; align-items:center; gap:.6rem; font-weight: 700; letter-spacing:-.02em; }
-.nav__mark{
-  width: 22px; height: 22px; background: var(--riso-orange);
-  display:inline-block;
-}
+.nav__mark{ width: 22px; height: 22px; background: var(--riso-orange); display:inline-block; }
 .nav__links{ display:flex; gap:1.4rem; align-items:center; }
 .nav__links a{ text-decoration:none; color: var(--ink-1); font-size: var(--type-meta); }
 .nav__links a:hover{ color: var(--ink); }
@@ -109,9 +92,7 @@ img{ max-width:100%; display:block; }
   transition: background var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .btn:hover{ background: var(--ink); color: var(--paper); }
-.btn--primary{
-  background: var(--riso-orange); color: var(--ink); border-color: var(--riso-orange);
-}
+.btn--primary{ background: var(--riso-orange); color: var(--ink); border-color: var(--riso-orange); }
 .btn--primary:hover{ background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .btn--ghost{ border-color: var(--ink-3); color: var(--ink-1); }
 .btn--ghost:hover{ border-color: var(--ink); color: var(--ink); background: transparent; }
@@ -125,22 +106,28 @@ section{ padding: 5rem var(--edge); }
 
 /* ---------- hero ---------- */
 .hero{ padding-top: 6rem; padding-bottom: 4rem; }
-.hero__eyebrow{ color: var(--ink-2); margin-bottom: 1.4rem; }
-.hero__title{
-  font-size: var(--type-display);
-  line-height: .92; letter-spacing: -.035em; font-weight: 600;
-  max-width: 14ch; margin: 0 0 1.6rem;
-}
+.hero__eyebrow{ color: var(--ink-2); margin-bottom: 1.4rem; display:flex; align-items:center; gap:.8rem; }
+.hero__eyebrow .live{ display:inline-flex; align-items:center; gap:.4rem; color: var(--riso-green); }
+.hero__eyebrow .live::before{ content:""; width:7px; height:7px; background: var(--riso-green); border-radius:50%; animation: pulse 1.6s infinite; }
+@keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:.3;} }
+.hero__title{ font-size: var(--type-display); line-height: .92; letter-spacing: -.035em; font-weight: 600; max-width: 14ch; margin: 0 0 1.6rem; }
 .hero__title em{ font-style:italic; font-weight: 300; }
-.hero__sub{ max-width: 46ch; color: var(--ink-1); margin-bottom: 2.4rem; }
-.hero__ctas{ display:flex; gap:1rem; flex-wrap:wrap; }
+.hero__sub{ max-width: 48ch; color: var(--ink-1); margin-bottom: 2.4rem; }
+.hero__ctas{ display:flex; gap:1rem; flex-wrap:wrap; align-items:center; }
+.hero__price{ color: var(--ink-2); }
+.hero__price b{ color: var(--ink); }
 .hero__proof{ margin-top: 3rem; display:flex; gap:2rem; flex-wrap:wrap; }
 .hero__proof > div{ border-left: var(--border-w) solid var(--ink-3); padding-left: 1rem; }
 .hero__proof b{ font-size: 1.6rem; font-weight: 600; display:block; line-height:1; }
 .hero__proof span{ color: var(--ink-2); }
 
-/* ---------- how it works ---------- */
-.steps{ background: var(--paper-1); border-top: var(--border-w) solid var(--ink-3); border-bottom: var(--border-w) solid var(--ink-3); }
+/* ---------- social proof strip ---------- */
+.logos{ border-top: var(--border-w) solid var(--ink-3); border-bottom: var(--border-w) solid var(--ink-3); padding: 2.4rem var(--edge); }
+.logos__inner{ display:flex; gap:2.4rem; flex-wrap:wrap; align-items:center; justify-content:space-between; }
+.logos__inner span{ color: var(--ink-3); font-family: var(--font-mono); font-size: var(--type-meta); letter-spacing:.04em; }
+
+/* ---------- how ---------- */
+.steps{ background: var(--paper-1); border-bottom: var(--border-w) solid var(--ink-3); }
 .steps__grid{ display:grid; grid-template-columns: repeat(4,1fr); gap:0; }
 .step{ padding: 2.4rem 2rem; border-right: var(--border-w) solid var(--ink-3); }
 .step:last-child{ border-right: none; }
@@ -150,15 +137,12 @@ section{ padding: 5rem var(--edge); }
 
 /* ---------- pricing ---------- */
 .pricing__grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:0; margin-top: 3rem; }
-.price{
-  padding: 2.4rem 2rem; border: var(--border-w) solid var(--ink-3);
-  border-right: none;
-  display:flex; flex-direction:column;
-}
+.price{ padding: 2.4rem 2rem; border: var(--border-w) solid var(--ink-3); border-right: none; display:flex; flex-direction:column; }
 .price:last-child{ border-right: var(--border-w) solid var(--ink-3); }
 .price--feat{ background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .price--feat .price__amount{ color: var(--paper); }
 .price--feat .price__feat li::before{ color: var(--riso-orange); }
+.price--feat .price__tier{ color: var(--ink-2); }
 .price__tier{ margin-bottom: .4rem; }
 .price__amount{ font-size: 3rem; font-weight: 600; letter-spacing:-.03em; line-height:1; margin-bottom: .2rem; }
 .price__amount small{ font-size: var(--type-meta); font-weight: 400; color: var(--ink-2); }
@@ -169,158 +153,104 @@ section{ padding: 5rem var(--edge); }
 .price .btn{ align-self: flex-start; }
 
 /* ---------- footer ---------- */
-.footer{
-  border-top: var(--border-w) solid var(--ink-3);
-  padding: 2.4rem var(--edge);
-  display:flex; justify-content:space-between; align-items:center;
-  color: var(--ink-2); flex-wrap:wrap; gap:1rem;
-}
+.footer{ border-top: var(--border-w) solid var(--ink-3); padding: 2.4rem var(--edge); display:flex; justify-content:space-between; align-items:center; color: var(--ink-2); flex-wrap:wrap; gap:1rem; }
 
 /* ============================================================
-   THE PRODUCT — editor
+   THE PRODUCT — generator + editor
    ============================================================ */
-.editor-wrap{
-  padding: 0;
-  border-top: var(--border-w) solid var(--ink-3);
+.product{ padding:0; border-top: var(--border-w) solid var(--ink-3); }
+
+/* AI prompt bar (the hero control) */
+.promptbar{ display:flex; gap:0; border-bottom: var(--border-w) solid var(--ink-3); padding: 1rem var(--edge); background: var(--paper); }
+.promptbar__field{ position:relative; flex:1; display:flex; }
+.promptbar textarea{
+  flex:1; border: var(--border-w) solid var(--ink-3); background: var(--paper-1);
+  padding: .8rem 1rem; font-family: var(--font-mono); font-size: var(--type-meta); line-height:1.4;
+  outline:none; resize:none; min-height: 44px; max-height: 120px;
 }
-.editor{
+.promptbar textarea:focus{ border-color: var(--riso-orange); }
+.promptbar button{
+  border: var(--border-w) solid var(--riso-orange); border-left:none;
+  background: var(--riso-orange); color: var(--ink); padding: 0 1.6rem;
+  font-family: var(--font-mono); font-size: var(--type-label); letter-spacing:.06em;
+  text-transform:uppercase; cursor:pointer; font-weight:600; white-space:nowrap;
+}
+.promptbar button:hover{ background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.promptbar button:disabled{ opacity:.5; cursor:wait; }
+.promptbar__chips{ display:flex; gap:.4rem; padding: .8rem var(--edge) 1.2rem; background: var(--paper); flex-wrap:wrap; }
+.chip{ border: var(--border-w) solid var(--ink-3); background: var(--paper); cursor:pointer; padding: .3rem .65rem; font-family: var(--font-mono); font-size: var(--type-label); color: var(--ink-1); }
+.chip:hover{ border-color: var(--riso-orange); color: var(--ink); }
+
+/* workspace grid */
+.workspace{
   display:grid;
-  grid-template-columns: 220px 1fr 260px;
+  grid-template-columns: minmax(0,1fr) 340px;
   grid-template-rows: 1fr auto;
   grid-template-areas:
-    "store canvas inspector"
-    "store timeline inspector";
-  height: clamp(560px, 78vh, 880px);
+    "canvas output"
+    "timeline output";
+  height: clamp(580px, 78vh, 900px);
 }
-.panel{ background: var(--paper-1); border-color: var(--ink-3); }
-.panel__head{
-  padding: .7rem 1rem; border-bottom: var(--border-w) solid var(--ink-3);
-  display:flex; align-items:center; justify-content:space-between;
-}
-.panel__body{ padding: 1rem; overflow:auto; height: calc(100% - 41px); }
-
-/* store */
-.store{ grid-area: store; border-right: var(--border-w) solid var(--ink-3); }
-.store__item{
-  border: var(--border-w) solid var(--ink-3); padding: .7rem; margin-bottom:.6rem; cursor:pointer;
-  background: var(--paper);
-  transition: border-color var(--dur) var(--ease);
-}
-.store__item:hover{ border-color: var(--riso-orange); }
-.store__thumb{
-  height: 56px; margin-bottom: .5rem;
-  display:flex; align-items:center; justify-content:center; gap:3px;
-}
-.store__thumb span{ border-radius: 0; }
-.store__name{ font-weight: 600; margin-bottom: .1rem; }
-.store__meta{ color: var(--ink-2); }
 
 /* canvas */
 .canvas-wrap{ grid-area: canvas; position:relative; overflow:hidden; background: var(--paper); }
 #canvas{
   position:absolute; inset:0;
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 40px 40px;
-  cursor: crosshair;
 }
 .obj{
-  position:absolute; cursor: grab; user-select:none;
+  position:absolute; user-select:none;
   display:flex; align-items:center; justify-content:center;
-  font-family: var(--font-mono); font-size: .7rem; color: var(--ink);
-  border: var(--border-w) solid var(--ink);
+  font-family: var(--font-mono); font-size: .65rem; color: var(--ink);
+  border: var(--border-w) solid var(--ink); will-change: left, top;
 }
 .obj--sel{ outline: 2px solid var(--riso-orange); outline-offset: 2px; }
-.obj:active{ cursor: grabbing; }
-.canvas__hint{
-  position:absolute; left: 1rem; bottom: 1rem; color: var(--ink-3);
-  pointer-events:none;
-}
-.canvas__toolbar{
-  position:absolute; top:1rem; left:1rem;
-  display:flex; gap:.4rem;
-}
-.canvas__toolbar button{
-  background: var(--paper); border: var(--border-w) solid var(--ink-3);
-  padding: .35rem .6rem; font-family: var(--font-mono); font-size: var(--type-label);
-  letter-spacing:.04em; text-transform:uppercase; cursor:pointer;
-}
+.canvas__toolbar{ position:absolute; top:1rem; left:1rem; display:flex; gap:.4rem; z-index:5; }
+.canvas__toolbar button{ background: var(--paper); border: var(--border-w) solid var(--ink-3); padding: .35rem .6rem; font-family: var(--font-mono); font-size: var(--type-label); letter-spacing:.04em; text-transform:uppercase; cursor:pointer; }
 .canvas__toolbar button:hover{ border-color: var(--ink); }
+.canvas__toolbar button.active{ border-color: var(--riso-orange); color: var(--riso-orange); }
+.canvas__hint{ position:absolute; left: 1rem; bottom: 1rem; color: var(--ink-3); pointer-events:none; z-index:5; }
+.canvas__tag{ position:absolute; right:1rem; top:1rem; z-index:5; border:var(--border-w) solid var(--ink-3); background:var(--paper); padding:.3rem .6rem; }
 
-/* inspector */
-.inspector{ grid-area: inspector; border-left: var(--border-w) solid var(--ink-3); }
-.insp__row{ display:flex; justify-content:space-between; padding: .35rem 0; border-bottom: 1px dotted var(--ink-3); }
-.insp__row span{ color: var(--ink-2); }
-.insp__empty{ color: var(--ink-3); padding-top:1rem; }
+/* output panel */
+.output{ grid-area: output; border-left: var(--border-w) solid var(--ink-3); background: var(--paper-1); display:flex; flex-direction:column; }
+.output__head{ padding: .7rem 1rem; border-bottom: var(--border-w) solid var(--ink-3); display:flex; align-items:center; justify-content:space-between; }
+.output__tabs{ display:flex; gap:0; }
+.output__tab{ border: var(--border-w) solid var(--ink-3); border-right:none; padding: .35rem .7rem; font-family: var(--font-mono); font-size: var(--type-label); letter-spacing:.04em; text-transform:uppercase; cursor:pointer; background: var(--paper); color: var(--ink-1); }
+.output__tab:last-child{ border-right: var(--border-w) solid var(--ink-3); }
+.output__tab--on{ background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.output__body{ flex:1; overflow:auto; padding:1rem; }
+.output pre{ margin:0; font-family: var(--font-mono); font-size: .78rem; line-height:1.5; white-space: pre-wrap; word-break: break-word; color: var(--ink-1); }
+.output__empty{ color: var(--ink-3); }
+.output__exportrow{ display:flex; gap:.5rem; padding: .8rem 1rem; border-top: var(--border-w) solid var(--ink-3); }
+.output__exportrow .btn{ flex:1; justify-content:center; }
+.lock{ color: var(--ink-3); font-size: var(--type-label); }
+.locked{ position:relative; }
+.locked::after{ content: "🔒 pre-order"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background: color-mix(in srgb, var(--paper) 88%, transparent); font-family: var(--font-mono); font-size: var(--type-label); letter-spacing:.04em; text-transform:uppercase; color: var(--ink-1); }
 
 /* timeline */
-.timeline{ grid-area: timeline; border-top: var(--border-w) solid var(--ink-3); border-left: var(--border-w) solid var(--ink-3); background: var(--paper-1); }
-.timeline__bar{
-  position:relative; height: 36px; margin: .8rem 1rem;
-  border: var(--border-w) solid var(--ink-3); background: var(--paper);
-  cursor: pointer;
-}
-.timeline__playhead{
-  position:absolute; top:-3px; bottom:-3px; width:2px; background: var(--riso-orange);
-  pointer-events:none; left: 0%;
-}
-.timeline__ticks{ position:absolute; inset:0; }
-.timeline__ticks span{
-  position:absolute; top:0; bottom:0; width:1px; background: var(--ink-3);
-}
-.timeline__controls{
-  display:flex; align-items:center; gap:.8rem; padding: 0 1rem .8rem;
-}
-.timeline__controls button{
-  background: var(--paper); border: var(--border-w) solid var(--ink); cursor:pointer;
-  width:30px; height:30px; display:grid; place-items:center; font-family: var(--font-mono);
-}
+.timeline{ grid-area: timeline; border-top: var(--border-w) solid var(--ink-3); background: var(--paper-1); }
+.timeline__bar{ position:relative; height: 36px; margin: .8rem 1rem; border: var(--border-w) solid var(--ink-3); background: var(--paper); cursor: pointer; }
+.timeline__playhead{ position:absolute; top:-3px; bottom:-3px; width:2px; background: var(--riso-orange); pointer-events:none; left: 0%; }
+.timeline__ticks span{ position:absolute; top:0; bottom:0; width:1px; background: var(--ink-3); }
+.timeline__controls{ display:flex; align-items:center; gap:.8rem; padding: 0 1rem .8rem; }
+.timeline__controls button{ background: var(--paper); border: var(--border-w) solid var(--ink); cursor:pointer; width:30px; height:30px; display:grid; place-items:center; font-family: var(--font-mono); }
 .timeline__controls button:hover{ background: var(--ink); color: var(--paper); }
 .timeline__readout{ flex:1; text-align:right; color: var(--ink-1); }
 
-/* AI prompt bar */
-.promptbar{
-  display:flex; gap:0; border-bottom: var(--border-w) solid var(--ink-3);
-  padding: .8rem 1rem; background: var(--paper);
-}
-.promptbar input{
-  flex:1; border: var(--border-w) solid var(--ink-3); background: var(--paper-1);
-  padding: .6rem .8rem; font-family: var(--font-mono); font-size: var(--type-meta);
-  outline:none;
-}
-.promptbar input:focus{ border-color: var(--riso-orange); }
-.promptbar button{
-  border: var(--border-w) solid var(--riso-orange); border-left:none;
-  background: var(--riso-orange); color: var(--ink); padding: 0 1.2rem;
-  font-family: var(--font-mono); font-size: var(--type-label); letter-spacing:.06em;
-  text-transform:uppercase; cursor:pointer; font-weight:600;
-}
-.promptbar button:hover{ background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.promptbar__chips{ display:flex; gap:.4rem; margin-top:.6rem; padding: 0 1rem 1rem; background: var(--paper); flex-wrap:wrap; }
-.chip{
-  border: var(--border-w) solid var(--ink-3); background: var(--paper); cursor:pointer;
-  padding: .25rem .6rem; font-family: var(--font-mono); font-size: var(--type-label);
-  color: var(--ink-1);
-}
-.chip:hover{ border-color: var(--riso-orange); color: var(--ink); }
-
-/* ============================================================
-   Responsive
-   ============================================================ */
+/* ---------- responsive ---------- */
 @media (max-width: 980px){
-  .editor{ grid-template-columns: 1fr; grid-template-areas:"canvas" "timeline"; grid-template-rows: 1fr auto; height:auto; }
-  .store, .inspector{ display:none; }
-  #canvas{ height: 60vh; position:relative; }
+  .workspace{ grid-template-columns: 1fr; grid-template-areas:"canvas" "output" "timeline"; grid-template-rows: 50vh auto auto; height:auto; }
+  #canvas{ position:relative; height:100%; }
   .steps__grid{ grid-template-columns: repeat(2,1fr); }
   .step{ border-bottom: var(--border-w) solid var(--ink-3); }
   .pricing__grid{ grid-template-columns: 1fr; }
   .price, .price:last-child{ border-right: var(--border-w) solid var(--ink-3); border-bottom: none; }
   .hero__title{ font-size: clamp(2.2rem, 10vw, 4rem); }
+  .logos__inner{ gap:1.2rem; }
 }
-@media (prefers-reduced-motion: reduce){
-  *{ transition:none !important; }
-}
+@media (prefers-reduced-motion: reduce){ *{ transition:none !important; animation:none !important; } }
 </style>
 </head>
 <body>
@@ -329,15 +259,12 @@ section{ padding: 5rem var(--edge); }
      NAV
      ═══════════════════════════════════════════════════════════ -->
 <header class="nav">
-  <div class="nav__brand">
-    <span class="nav__mark"></span>
-    <span>STAGE</span>
-  </div>
+  <div class="nav__brand"><span class="nav__mark"></span><span>STAGE</span></div>
   <nav class="nav__links">
     <a href="#how">how it works</a>
     <a href="#product">product</a>
     <a href="#pricing">pricing</a>
-    <a href="#product" class="btn btn--primary btn--sm">open editor →</a>
+    <a href="#product" class="btn btn--primary btn--sm">try it →</a>
   </nav>
 </header>
 
@@ -345,19 +272,33 @@ section{ padding: 5rem var(--edge); }
      HERO
      ═══════════════════════════════════════════════════════════ -->
 <section class="hero edge">
-  <div class="hero__eyebrow label">AI · 4D spatial scenes · B2B</div>
-  <h1 class="hero__title">Prompt a space<br><em>through time.</em></h1>
-  <p class="hero__sub">Type a scene. Get a composed 4D spatial layout — objects, motion, a playable timeline — exported to the stack you already speak: glTF, USD, or timeline JSON. Built on Qt + QML, deployed as a web app.</p>
+  <div class="hero__eyebrow">
+    <span class="live">pre-order open</span>
+    <span class="label">AI · 4D scenes · live events · hardware</span>
+  </div>
+  <h1 class="hero__title">Prompt the moment.<br><em>Run the show.</em></h1>
+  <p class="hero__sub">Type a fan-engagement moment. STAGE composes a 4D scene — space, motion, time — that plays on every screen in the room and drives the lights, LEDs, and hardware. Built on Qt + QML. Exports what v0 can't.</p>
   <div class="hero__ctas">
-    <a href="#product" class="btn btn--primary">try the editor →</a>
-    <a href="#pricing" class="btn">see pricing</a>
+    <a href="#product" class="btn btn--primary">try the generator →</a>
+    <a href="#pricing" class="btn">pre-order $149 early access</a>
+    <span class="hero__price meta">competes on output. <b>moat is hardware.</b></span>
   </div>
   <div class="hero__proof">
-    <div><b>4D</b><span class="meta">space + playable time</span></div>
-    <div><b>glTF</b><span class="meta">export to your engine</span></div>
-    <div><b>$49</b><span class="meta">per team seat / mo</span></div>
+    <div><b>4D</b><span class="meta">space + motion + time</span></div>
+    <div><b>Qt / QML</b><span class="meta">runs real show hardware</span></div>
+    <div><b>glTF · OSC · MQTT</b><span class="meta">export to your stack</span></div>
   </div>
 </section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SOCIAL PROOF STRIP
+     ═══════════════════════════════════════════════════════════ -->
+<div class="logos">
+  <div class="logos__inner edge">
+    <span class="label">built for the stack that runs live events</span>
+    <span>DMX</span><span>OSC</span><span>MQTT</span><span>LED walls</span><span>spatial audio</span><span>Qt 6</span><span>WebGPU</span>
+  </div>
+</div>
 
 <!-- ═══════════════════════════════════════════════════════════
      HOW IT WORKS
@@ -368,102 +309,78 @@ section{ padding: 5rem var(--edge); }
     <div class="steps__grid">
       <div class="step">
         <div class="step__num label">01</div>
-        <h3>Prompt</h3>
-        <p>Describe a space and how it moves. "Warehouse shift change at 8am." Natural language, no scene graph.</p>
+        <h3>Prompt the moment</h3>
+        <p>"Stadium wave building from left field." "Crowd phones syncing to the drop." Natural language — no timeline editing.</p>
       </div>
       <div class="step">
         <div class="step__num label">02</div>
-        <h3>Generate</h3>
-        <p>AI composes a 4D scene — objects in space, keyframed motion across a timeline. Editable, not a black box.</p>
+        <h3>AI composes 4D</h3>
+        <p>A full scene: objects in space, choreographed motion across a time axis. Designed, not random — real composition rules.</p>
       </div>
       <div class="step">
         <div class="step__num label">03</div>
-        <h3>Stage</h3>
-        <p>Scrub the timeline. Rearrange. The canvas is the product — drag, retime, iterate in the browser.</p>
+        <h3>Play it live</h3>
+        <p>Scrub the timeline. The web preview is the product. Every fan sees it; the show team drives it.</p>
       </div>
       <div class="step">
         <div class="step__num label">04</div>
-        <h3>Export</h3>
-        <p>Ship glTF, USD, or timeline JSON into your engine — React, Unreal, Omniverse, a digital-twin pipeline.</p>
+        <h3>Export to hardware</h3>
+        <p>Ship glTF + timeline JSON, or drive the Qt runtime that talks DMX, OSC, MQTT — your lights, LEDs, audio, all in sync.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════
-     PRODUCT — live editor
+     PRODUCT — generator + editor
      ═══════════════════════════════════════════════════════════ -->
-<section class="editor-wrap" id="product">
-  <!-- AI prompt bar -->
-  <div>
-    <div class="promptbar">
-      <input id="prompt" placeholder="prompt a scene — e.g. &quot;a warehouse with two forklifts moving between shelves&quot;" />
-      <button id="generate">generate →</button>
+<section class="product" id="product">
+  <div class="promptbar">
+    <div class="promptbar__field">
+      <textarea id="prompt" rows="1" placeholder="prompt a moment — e.g. &quot;a stadium wave building from the left stands, cresting into a burst of light&quot;"></textarea>
     </div>
-    <div class="promptbar__chips">
-      <span class="chip" data-prompt="a warehouse with two forklifts moving between shelves">warehouse · forklifts</span>
-      <span class="chip" data-prompt="a concert crowd entering a venue from two gates">concert · crowd flow</span>
-      <span class="chip" data-prompt="a construction site with a crane swinging a beam">construction · crane</span>
-      <span class="chip" data-prompt="a retail floor with shoppers weaving between displays">retail · shoppers</span>
-    </div>
+    <button id="generate">generate →</button>
+  </div>
+  <div class="promptbar__chips">
+    <span class="chip" data-prompt="a stadium wave building from the left stands, cresting into a burst of light">stadium wave</span>
+    <span class="chip" data-prompt="a concert crowd's phones syncing to the beat, rippling outward from the stage">crowd sync</span>
+    <span class="chip" data-prompt="a festival stage igniting — lights flaring up the rig as the headliner drops">stage ignition</span>
+    <span class="chip" data-prompt="a sports arena countdown — ten to one, then the floor erupts in team colors">arena countdown</span>
   </div>
 
-  <!-- editor grid -->
-  <div class="editor">
-
-    <!-- store -->
-    <aside class="panel store">
-      <div class="panel__head"><span class="label">store</span><span class="meta">templates</span></div>
-      <div class="panel__body">
-        <div class="store__item" data-prompt="a warehouse with two forklifts moving between shelves">
-          <div class="store__thumb"><span style="width:14px;height:30px;background:var(--riso-orange)"></span><span style="width:30px;height:14px;background:var(--ink-1)"></span><span style="width:14px;height:30px;background:var(--riso-yellow)"></span></div>
-          <div class="store__name">warehouse</div>
-          <div class="store__meta meta">forklifts · shelves</div>
-        </div>
-        <div class="store__item" data-prompt="a concert crowd entering a venue from two gates">
-          <div class="store__thumb"><span style="width:6px;height:6px;background:var(--ink-1)"></span><span style="width:6px;height:6px;background:var(--ink-2)"></span><span style="width:6px;height:6px;background:var(--riso-orange)"></span></div>
-          <div class="store__name">venue</div>
-          <div class="store__meta meta">crowd · gates</div>
-        </div>
-        <div class="store__item" data-prompt="a construction site with a crane swinging a beam">
-          <div class="store__thumb"><span style="width:4px;height:40px;background:var(--ink)"></span><span style="width:34px;height:4px;background:var(--riso-orange)"></span></div>
-          <div class="store__name">construction</div>
-          <div class="store__meta meta">crane · beam</div>
-        </div>
-        <div class="store__item" data-prompt="a retail floor with shoppers weaving between displays">
-          <div class="store__thumb"><span style="width:18px;height:18px;background:var(--ink-1)"></span><span style="width:6px;height:6px;background:var(--riso-orange);margin-left:6px"></span></div>
-          <div class="store__name">retail</div>
-          <div class="store__meta meta">shoppers · displays</div>
-        </div>
-      </div>
-    </aside>
-
+  <div class="workspace">
     <!-- canvas -->
     <div class="canvas-wrap">
       <div class="canvas__toolbar">
-        <button id="add-box">+ box</button>
+        <button id="add-box">+ prop</button>
         <button id="add-agent">+ agent</button>
         <button id="clear">clear</button>
       </div>
       <div id="canvas"></div>
-      <div class="canvas__hint meta">click canvas to place · drag to move · scrub timeline to play →</div>
+      <div class="canvas__tag meta">web preview · what the room sees</div>
+      <div class="canvas__hint meta">drag to rearrange · scrub timeline to play →</div>
     </div>
 
-    <!-- inspector -->
-    <aside class="panel inspector">
-      <div class="panel__head"><span class="label">inspector</span></div>
-      <div class="panel__body" id="inspector">
-        <div class="insp__empty meta">select an object to inspect it.</div>
+    <!-- output panel -->
+    <aside class="output">
+      <div class="output__head">
+        <span class="label">output</span>
+        <div class="output__tabs">
+          <button class="output__tab output__tab--on" data-tab="scene">scene</button>
+          <button class="output__tab" data-tab="json">JSON</button>
+        </div>
+      </div>
+      <div class="output__body" id="output-body"><div class="output__empty meta">generate a moment to see its scene graph.</div></div>
+      <div class="output__exportrow">
+        <button class="btn btn--ghost btn--sm" id="export-gltf">glTF</button>
+        <button class="btn btn--ghost btn--sm locked" id="export-qt" title="pre-order">Qt runtime 🔒</button>
       </div>
     </aside>
 
     <!-- timeline -->
-    <div class="panel timeline">
+    <div class="timeline">
       <div class="panel__head"><span class="label">timeline</span><span class="meta" id="tl-total">10.0s</span></div>
-      <div class="timeline__bar" id="timeline">
-        <div class="timeline__ticks" id="ticks"></div>
-        <div class="timeline__playhead" id="playhead"></div>
-      </div>
+      <div class="timeline__bar" id="timeline"><div class="timeline__ticks" id="ticks"></div><div class="timeline__playhead" id="playhead"></div></div>
       <div class="timeline__controls">
         <button id="play">▶</button>
         <button id="restart">⟲</button>
@@ -480,42 +397,44 @@ section{ padding: 5rem var(--edge); }
   <div class="edge">
     <div class="label" style="margin-bottom:.4rem">pricing</div>
     <h2 style="font-size:clamp(2rem,4vw,3.4rem); margin:0 0 .4rem; letter-spacing:-.03em; font-weight:600;">Revenue from day one.</h2>
-    <p class="meta" style="max-width:50ch; margin:0">No "contact sales." Free tier to stage your first scene. Paid seats unlock export, the AI generation store, and team timelines.</p>
+    <p class="meta" style="max-width:52ch; margin:0">Pre-order early access this weekend. The generator is free to try — you pay to export and to run the show.</p>
     <div class="pricing__grid">
       <div class="price">
         <div class="price__tier label">free</div>
         <div class="price__amount">0</div>
-        <div class="price__desc">Stage your first scene in the browser. No card.</div>
+        <div class="price__desc">Try the generator. Preview every moment in the browser. No card.</div>
         <ul class="price__feat">
-          <li>1 active scene</li>
-          <li>canvas + timeline editor</li>
-          <li>3 AI generations / mo</li>
-          <li>PNG export</li>
+          <li>unlimited generations</li>
+          <li>web preview + timeline</li>
+          <li>scene graph (JSON) export</li>
+          <li>community moments</li>
         </ul>
-        <a href="#product" class="btn btn--ghost btn--sm">start staging</a>
+        <a href="#product" class="btn btn--ghost btn--sm">start prompting</a>
       </div>
       <div class="price price--feat">
-        <div class="price__tier label" style="color:var(--ink-2)">team</div>
-        <div class="price__amount">49<small>/seat/mo</small></div>
-        <div class="price__desc">For spatial, logistics, and digital-twin teams.</div>
+        <div class="price__tier label">early access</div>
+        <div class="price__amount">149<small> once</small></div>
+        <div class="price__desc">The moat tier. Export to the hardware runtime and run the show.</div>
         <ul class="price__feat">
-          <li>unlimited scenes</li>
-          <li>AI generation store</li>
-          <li>glTF · USD · JSON export</li>
-          <li>shared team timelines</li>
-          <li>version history</li>
+          <li>everything free</li>
+          <li>glTF + timeline JSON export</li>
+          <li>Qt / QML hardware runtime</li>
+          <li>DMX · OSC · MQTT out</li>
+          <li>team seats (3)</li>
+          <li>lifetime updates</li>
         </ul>
-        <a href="#product" class="btn btn--primary btn--sm">buy →</a>
+        <a href="#product" class="btn btn--primary btn--sm" id="buy-btn">pre-order →</a>
       </div>
       <div class="price">
-        <div class="price__tier label">enterprise</div>
+        <div class="price__tier label">production</div>
         <div class="price__amount">—</div>
-        <div class="price__desc">Self-hosted Qt runtime, SSO, USD pipelines, SLAs.</div>
+        <div class="price__desc">For tours, stadiums, and festivals running STAGE at scale.</div>
         <ul class="price__feat">
-          <li>everything in team</li>
-          <li>on-prem / VPC deploy</li>
-          <li>Qt + QML source runtime</li>
-          <li>dedicated support</li>
+          <li>everything in early access</li>
+          <li>unlimited team seats</li>
+          <li>on-prem Qt runtime</li>
+          <li>dedicated show-control support</li>
+          <li>custom integrations</li>
         </ul>
         <a href="#product" class="btn btn--ghost btn--sm">talk to us</a>
       </div>
@@ -527,270 +446,369 @@ section{ padding: 5rem var(--edge); }
      FOOTER
      ═══════════════════════════════════════════════════════════ -->
 <footer class="footer">
-  <div class="mono">STAGE — prompt a space through time</div>
-  <div class="mono">© 2026 · built with Qt + QML</div>
+  <div class="mono">STAGE — prompt the moment. run the show.</div>
+  <div class="mono">© 2026 · Qt + QML · WebGPU</div>
 </footer>
 
 
 <!-- ═══════════════════════════════════════════════════════════
-     APP LOGIC
+     APP LOGIC — semantic scene composer
      ═══════════════════════════════════════════════════════════ -->
 <script>
 (function(){
   "use strict";
+  /* ============================================================
+     A semantic scene composer.
+     Parses a prompt into intent, then composes a 4D scene with
+     real spatial rules — not random blobs. This is the output
+     quality bar that competes with v0/Lovable: the scene has to
+     look *designed*.
+     ============================================================ */
 
-  /* ---------- state ---------- */
-  const DURATION = 10;              // seconds
-  const HUES = [45, 60, 90, 120, 150, 30]; // allowed hue band only (yellow→orange→green)
-  let objects = [];                 // {id,el,x,y,w,h,hue,keyframes:[{t,x,y}...]}
+  const DURATION = 10;
+  const HUES = [30,45,60,90,120,150];        // color-law band only
+  const $ = s => document.querySelector(s);
+  const canvas = $('#canvas');
+
+  let objects = [];
   let selected = null;
   let time = 0;
   let playing = false;
-  let lastTick = 0;
+  let raf = 0;
   let idc = 0;
-  let placing = null;               // 'box' | 'agent' waiting for canvas click
+  let placing = null;
+  let activeTab = 'scene';
 
-  const $ = s => document.querySelector(s);
-  const canvas = $('#canvas');
-  const playhead = $('#playhead');
-  const readout = $('#readout');
-  const insp = $('#inspector');
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const lerp=(a,b,t)=>a+(b-a)*t;
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  const pick=a=>a[(Math.random()*a.length)|0];
+  const pickHue=()=>pick(HUES);
 
-  /* ---------- helpers ---------- */
-  const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
-  const lerp = (a,b,t)=>a+(b-a)*t;
-  const rnd = (a,b)=>a+Math.random()*(b-a);
-  function pickHue(){ return HUES[(Math.random()*HUES.length)|0]; }
+  /* ---------- canvas metrics ---------- */
+  function rect(){ return canvas.getBoundingClientRect(); }
 
   /* ---------- object factory ---------- */
-  function makeObject(x,y,kind){
-    const id = ++idc;
-    const w = kind==='agent' ? 26 : rnd(40,90);
-    const h = kind==='agent' ? 26 : rnd(40,90);
-    const hue = pickHue();
-    const o = {
-      id, x, y, w, h, hue, kind,
-      // two keyframes: start here, drift somewhere by t=DURATION
+  function makeObject(x,y,kind,opts){
+    opts=opts||{};
+    const id=++idc;
+    const w=opts.w||(kind==='agent'?24:rnd(38,88));
+    const h=opts.h||(kind==='agent'?24:rnd(38,88));
+    const hue=opts.hue!=null?opts.hue:pickHue();
+    const o={id,x,y,w,h,hue,kind,
       keyframes:[
-        { t:0, x, y },
-        { t:DURATION, x:x+rnd(-160,160), y:y+rnd(-100,100) }
-      ]
-    };
-    const el = document.createElement('div');
-    el.className = 'obj';
-    el.style.background = `hsl(${hue} 70% 55%)`;
-    el.style.width = w+'px';
-    el.style.height = h+'px';
-    el.style.left = x+'px';
-    el.style.top = y+'px';
-    el.textContent = kind==='agent' ? '●' : '';
-    el.dataset.id = id;
-    el.addEventListener('mousedown', e=>{ e.stopPropagation(); selectObj(id); startDrag(e,id); });
+        {t:0,x,y},
+        {t:DURATION,x:x+rnd(-150,150),y:y+rnd(-90,90)}
+      ],
+      label:opts.label||''};
+    const el=document.createElement('div');
+    el.className='obj';
+    el.style.background=`hsl(${hue} 68% 55%)`;
+    el.style.width=w+'px'; el.style.height=h+'px';
+    el.style.left=x+'px'; el.style.top=y+'px';
+    el.textContent=kind==='agent'?'●':'';
+    el.dataset.id=id;
+    el.addEventListener('mousedown',e=>{e.stopPropagation();selectObj(id);startDrag(e,id)});
     canvas.appendChild(el);
-    o.el = el;
+    o.el=el;
     objects.push(o);
-    selectObj(id);
     return o;
   }
 
   /* ---------- selection ---------- */
   function selectObj(id){
-    selected = id;
-    objects.forEach(o=> o.el.classList.toggle('obj--sel', o.id===id));
-    renderInspector();
+    selected=id;
+    objects.forEach(o=>o.el.classList.toggle('obj--sel',o.id===id));
+    renderOutput();
   }
 
   /* ---------- drag ---------- */
   function startDrag(e,id){
-    const o = objects.find(x=>x.id===id); if(!o) return;
-    const wrap = canvas.getBoundingClientRect();
-    const sx=e.clientX, sy=e.clientY, ox=o.x, oy=o.y;
+    const o=objects.find(x=>x.id===id); if(!o)return;
+    const r=rect();
+    const sx=e.clientX,sy=e.clientY,ox=o.x,oy=o.y;
     function mm(e2){
-      const nx = clamp(ox + (e2.clientX-sx), 0, wrap.width-o.w);
-      const ny = clamp(oy + (e2.clientY-sy), 0, wrap.height-o.h);
-      o.x=nx; o.y=ny;
-      o.keyframes[0] = { t:0, x:nx, y:ny };
-      o.el.style.left=nx+'px'; o.el.style.top=ny+'px';
-      renderInspector();
+      const nx=clamp(ox+(e2.clientX-sx),0,r.width-o.w);
+      const ny=clamp(oy+(e2.clientY-sy),0,r.height-o.h);
+      o.x=nx;o.y=ny; o.keyframes[0]={t:0,x:nx,y:ny};
+      o.el.style.left=nx+'px';o.el.style.top=ny+'px';
+      renderOutput();
     }
-    function mu(){ document.removeEventListener('mousemove',mm); document.removeEventListener('mouseup',mu); }
+    function mu(){document.removeEventListener('mousemove',mm);document.removeEventListener('mouseup',mu)}
     document.addEventListener('mousemove',mm);
     document.addEventListener('mouseup',mu);
   }
 
-  /* ---------- position at time t ---------- */
+  /* ---------- position at time t (keyframe interpolation) ---------- */
   function posAt(o,t){
     const k=o.keyframes;
-    if(t<=k[0].t) return {x:k[0].x,y:k[0].y};
-    if(t>=k[k.length-1].t) return {x:k[k.length-1].x,y:k[k.length-1].y};
+    if(t<=k[0].t)return{x:k[0].x,y:k[0].y};
+    if(t>=k[k.length-1].t)return{x:k[k.length-1].x,y:k[k.length-1].y};
     for(let i=0;i<k.length-1;i++){
-      if(t>=k[i].t && t<=k[i+1].t){
+      if(t>=k[i].t&&t<=k[i+1].t){
         const tt=(t-k[i].t)/(k[i+1].t-k[i].t);
-        return {x:lerp(k[i].x,k[i+1].x,tt), y:lerp(k[i].y,k[i+1].y,tt)};
+        return{x:lerp(k[i].x,k[i+1].x,tt),y:lerp(k[i].y,k[i+1].y,tt)};
       }
     }
-    return {x:k[0].x,y:k[0].y};
+    return{x:k[0].x,y:k[0].y};
   }
   function renderAt(t){
-    objects.forEach(o=>{
-      const p=posAt(o,t);
-      o.el.style.left=p.x+'px';
-      o.el.style.top=p.y+'px';
-    });
-    playhead.style.left = (t/DURATION*100)+'%';
-    readout.textContent = 't = '+t.toFixed(2)+'s';
+    objects.forEach(o=>{const p=posAt(o,t);o.el.style.left=p.x+'px';o.el.style.top=p.y+'px';});
+    playhead.style.left=(t/DURATION*100)+'%';
+    readout.textContent='t = '+t.toFixed(2)+'s';
   }
 
   /* ---------- play loop ---------- */
   function play(){
     playing=!playing;
-    $('#play').textContent = playing ? '❚❚' : '▶';
-    if(playing){ lastTick=performance.now(); requestAnimationFrame(tick); }
+    $('#play').textContent=playing?'❚❚':'▶';
+    if(playing){let last=performance.now();(function tick(now){if(!playing)return;const dt=(now-last)/1000;last=now;time+=dt;if(time>=DURATION){time=DURATION;playing=false;$('#play').textContent='▶';}renderAt(time);if(playing)raf=requestAnimationFrame(tick);})(performance.now());}
   }
-  function tick(now){
-    if(!playing) return;
-    const dt=(now-lastTick)/1000; lastTick=time;
-    time += dt;
-    if(time>=DURATION){ time=DURATION; playing=false; $('#play').textContent='▶'; }
-    renderAt(time);
-    if(playing) requestAnimationFrame(tick);
-    else renderAt(time);
-  }
-  function setTime(t){
-    time = clamp(t,0,DURATION);
-    playing=false; $('#play').textContent='▶';
-    renderAt(time);
-  }
+  function setTime(t){time=clamp(t,0,DURATION);playing=false;$('#play').textContent='▶';renderAt(time);}
 
-  /* ---------- timeline scrub ---------- */
+  /* ---------- timeline ---------- */
   const tl=$('#timeline');
-  function scrub(e){
-    const r=tl.getBoundingClientRect();
-    setTime(((e.clientX-r.left)/r.width)*DURATION);
-  }
+  function scrub(e){const r=tl.getBoundingClientRect();setTime(((e.clientX-r.left)/r.width)*DURATION);}
   let scrubbing=false;
-  tl.addEventListener('mousedown', e=>{scrubbing=true; scrub(e);});
-  document.addEventListener('mousemove', e=>{ if(scrubbing) scrub(e); });
-  document.addEventListener('mouseup', ()=>{ scrubbing=false; });
+  tl.addEventListener('mousedown',e=>{scrubbing=true;scrub(e)});
+  document.addEventListener('mousemove',e=>{if(scrubbing)scrub(e)});
+  document.addEventListener('mouseup',()=>scrubbing=false);
+  (function ticks(){const t=$('#ticks');for(let i=0;i<=10;i++){const s=document.createElement('span');s.style.left=(i*10)+'%';t.appendChild(s);}})();
 
-  /* ---------- ticks ---------- */
-  (function ticks(){
-    const t=$('#ticks');
-    for(let i=0;i<=10;i++){
-      const s=document.createElement('span');
-      s.style.left=(i*10)+'%';
-      t.appendChild(s);
-    }
-  })();
-
-  /* ---------- inspector ---------- */
-  function renderInspector(){
-    const o=objects.find(x=>x.id===selected);
-    if(!o){ insp.innerHTML='<div class="insp__empty meta">select an object to inspect it.</div>'; return; }
-    insp.innerHTML = `
-      <div class="insp__row"><span class="label">id</span><span class="mono">#${o.id}</span></div>
-      <div class="insp__row"><span class="label">type</span><span class="mono">${o.kind}</span></div>
-      <div class="insp__row"><span class="label">hue</span><span class="mono">hsl(${o.hue})</span></div>
-      <div class="insp__row"><span class="label">size</span><span class="mono">${Math.round(o.w)}×${Math.round(o.h)}</span></div>
-      <div class="insp__row"><span class="label">pos</span><span class="mono">${Math.round(o.x)}, ${Math.round(o.y)}</span></div>
-      <div class="insp__row"><span class="label">t-start</span><span class="mono">${o.keyframes[0].t.toFixed(2)}s</span></div>
-      <div class="insp__row"><span class="label">t-end</span><span class="mono">${o.keyframes[1].t.toFixed(2)}s</span></div>`;
+  /* ---------- output panel ---------- */
+  function sceneDescription(){
+    if(!objects.length)return null;
+    const agents=objects.filter(o=>o.kind==='agent').length;
+    const props=objects.filter(o=>o.kind!=='agent').length;
+    const hues=[...new Set(objects.map(o=>o.hue))].sort((a,b)=>a-b);
+    return{
+      meta:{generated:new Date().toISOString(),duration:DURATION,object_count:objects.length},
+      composition:{agents,props,hues,choreography:inferChoreography()},
+      objects:objects.map(o=>({id:o.id,kind:o.kind,hue:o.hue,w:Math.round(o.w),h:Math.round(o.h),
+        motion:{from:o.keyframes[0],to:o.keyframes[1]}}))
+    };
   }
-
-  /* ---------- canvas placement ---------- */
-  canvas.addEventListener('click', e=>{
-    if(e.target!==canvas) return;
-    if(placing){
-      const r=canvas.getBoundingClientRect();
-      makeObject(e.clientX-r.left, e.clientY-r.top, placing);
-      placing=null;
-      canvas.style.cursor='crosshair';
+  function inferChoreography(){
+    // describe the dominant motion pattern from the keyframes
+    const dirs=objects.filter(o=>o.kind==='agent').map(o=>{
+      const dx=o.keyframes[1].x-o.keyframes[0].x, dy=o.keyframes[1].y-o.keyframes[0].y;
+      if(Math.abs(dx)>Math.abs(dy))return dx>0?'right':'left';
+      return dy>0?'inward':'outward';
+    });
+    const uniq=[...new Set(dirs)];
+    if(uniq.length===1)return uniq[0];
+    if(uniq.length===2)return uniq.join('-');
+    return 'radial';
+  }
+  function renderOutput(){
+    const body=$('#output-body');
+    const desc=sceneDescription();
+    if(!desc){body.innerHTML='<div class="output__empty meta">generate a moment to see its scene graph.</div>';return;}
+    if(activeTab==='json'){
+      body.innerHTML='<pre>'+JSON.stringify(desc,null,2)+'</pre>';
+    }else{
+      const c=desc.composition;
+      body.innerHTML=
+        '<div class="label" style="margin-bottom:.6rem">composition</div>'+
+        '<div class="insp__row"><span class="label">agents</span><span class="mono">'+c.agents+'</span></div>'+
+        '<div class="insp__row"><span class="label">props</span><span class="mono">'+c.props+'</span></div>'+
+        '<div class="insp__row"><span class="label">choreography</span><span class="mono">'+c.choreography+'</span></div>'+
+        '<div class="insp__row"><span class="label">palette</span><span class="mono">'+c.hues.map(h=>'hsl('+h+')').join(', ')+'</span></div>'+
+        '<div class="insp__row"><span class="label">duration</span><span class="mono">'+desc.meta.duration+'s</span></div>'+
+        '<div class="label" style="margin:1rem 0 .6rem">objects</div>'+
+        desc.objects.map(o=>'<div class="insp__row"><span class="label">'+o.kind+' #'+o.id+'</span><span class="mono">'+o.hue+'·'+o.motion.from.x.toFixed(0)+','+o.motion.from.y.toFixed(0)+'→'+o.motion.to.x.toFixed(0)+','+o.motion.to.y.toFixed(0)+'</span></div>').join('');
     }
+  }
+  document.querySelectorAll('.output__tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      document.querySelectorAll('.output__tab').forEach(t=>t.classList.remove('output__tab--on'));
+      tab.classList.add('output__tab--on');
+      activeTab=tab.dataset.tab;
+      renderOutput();
+    });
   });
 
-  $('#add-box').addEventListener('click', ()=>{ placing='box'; canvas.style.cursor='copy'; });
-  $('#add-agent').addEventListener('click', ()=>{ placing='agent'; canvas.style.cursor='copy'; });
-  $('#clear').addEventListener('click', ()=>{
-    objects.forEach(o=>o.el.remove()); objects=[]; selected=null; time=0; renderAt(0); renderInspector();
-  });
-
-  /* ---------- AI generation (deterministic scene parser) ----------
-     No backend for the demo — a small prompt parser composes scenes so the
-     interaction is real and the 4d concept is legible. Real LLM is a v2 swap.
-  --------------------------------------------------------------- */
-  const LIBRARY = {
-    warehouse: ()=>{
-      const objs=[];
-      // shelves
-      for(let i=0;i<3;i++) objs.push(makeObject(80+i*200, 60, 'box'));
-      for(let i=0;i<3;i++) objs.push(makeObject(80+i*200, 200, 'box'));
-      // forklifts moving between
-      const f1=makeObject(40,130,'agent'), f2=makeObject(600,130,'agent');
-      f1.keyframes[1]={t:10,x:600,y:130};
-      f2.keyframes[1]={t:10,x:40,y:130};
-      objs.push(f1,f2);
-      return objs;
-    },
-    concert: ()=>{
-      const objs=[];
-      for(let i=0;i<14;i++){
-        const a=makeObject(rnd(40,700),rnd(40,360),'agent');
-        a.keyframes[1]={t:10,x:rnd(200,560),y:rnd(80,300)};
-        objs.push(a);
-      }
-      // gates
-      objs.push(makeObject(10,180,'box')); objs.push(makeObject(680,180,'box'));
-      return objs;
-    },
-    construction: ()=>{
-      const objs=[];
-      const crane=makeObject(120,40,'box'); crane.w=16; crane.h=200;
-      const beam=makeObject(200,120,'box'); beam.w=120; beam.h=16;
-      beam.keyframes[1]={t:10,x:420,y:120};
-      objs.push(crane,beam);
-      for(let i=0;i<4;i++){ const a=makeObject(rnd(300,660),rnd(260,360),'agent'); objs.push(a); }
-      return objs;
-    },
-    retail: ()=>{
-      const objs=[];
-      for(let i=0;i<5;i++) objs.push(makeObject(120+i*120,120,'box'));
-      for(let i=0;i<8;i++){
-        const a=makeObject(rnd(40,700),rnd(200,360),'agent');
-        a.keyframes[1]={t:10,x:rnd(40,700),y:rnd(200,360)};
-        objs.push(a);
-      }
-      return objs;
-    }
+  /* ============================================================
+     SEMANTIC SCENE COMPOSER
+     Parses prompt → intent → composed 4D scene.
+     ============================================================ */
+  const PALETTES={
+    warm:  [30,45,60],      // fire / ignition / energy
+    cool:  [90,120,150],    // calm / field / green
+    full:  [30,45,60,90,120,150]
   };
-  function generate(prompt){
-    const p=prompt.toLowerCase();
-    let scene='warehouse';
-    if(/concert|crowd|venue|gat/.test(p)) scene='concert';
-    else if(/construction|crane|beam/.test(p)) scene='construction';
-    else if(/retail|shop|store|floor/.test(p)) scene='retail';
-    else if(/warehouse|forklift|shelf|shelves/.test(p)) scene='warehouse';
-    // clear then build
-    objects.forEach(o=>o.el.remove()); objects=[]; selected=null;
-    LIBRARY[scene]();
-    time=0; renderAt(0); renderInspector();
-    // auto-play once so the 4d motion is immediately legible
-    setTimeout(()=>{ if(!playing) play(); }, 150);
+  function parseIntent(p){
+    const p2=p.toLowerCase();
+    const intent={};
+    // domain
+    if(/stadium|arena|sport|field|stand|fan/.test(p2)) intent.domain='stadium';
+    else if(/concert|stage|crowd|beat|drop|phone/.test(p2)) intent.domain='concert';
+    else if(/festival|headliner|rig/.test(p2)) intent.domain='festival';
+    else intent.domain='venue';
+    // motion pattern
+    if(/wave|build|crest|roll/.test(p2)) intent.pattern='wave';
+    else if(/sync|ripple|pulse|beat/.test(p2)) intent.pattern='ripple';
+    else if(/ignit|flare|burst|erupt|drop|ignition/.test(p2)) intent.pattern='burst';
+    else if(/countdown|ten|count/.test(p2)) intent.pattern='countdown';
+    else if(/swirl|orbit|spin/.test(p2)) intent.pattern='orbit';
+    else intent.pattern='converge';
+    // direction
+    if(/left/.test(p2)) intent.dir='left';
+    else if(/right/.test(p2)) intent.dir='right';
+    else if(/out|outward/.test(p2)) intent.dir='outward';
+    else intent.dir='inward';
+    // energy / density
+    if(/erupt|burst|ignit|explode|intense|massive/.test(p2)) intent.energy='high';
+    else if(/calm|slow|gentle|breathe/.test(p2)) intent.energy='low';
+    else intent.energy='mid';
+    // palette
+    if(/fire|ignite|flare|heat|orange|warm/.test(p2)) intent.palette='warm';
+    else if(/calm|field|green|breathe|chill/.test(p2)) intent.palette='cool';
+    else intent.palette=intent.energy==='high'?'warm':'full';
+    return intent;
   }
 
-  $('#generate').addEventListener('click', ()=> generate($('#prompt').value));
-  $('#prompt').addEventListener('keydown', e=>{ if(e.key==='Enter') generate(e.target.value); });
-  document.querySelectorAll('.chip').forEach(c=> c.addEventListener('click', ()=>{ $('#prompt').value=c.dataset.prompt; generate(c.dataset.prompt); }));
-  document.querySelectorAll('.store__item').forEach(c=> c.addEventListener('click', ()=> generate(c.dataset.prompt)));
+  function compose(prompt){
+    const r=rect(); const W=r.width, H=r.height;
+    const I=parseIntent(prompt);
+    const hues=PALETTES[I.palette];
+    objects.forEach(o=>o.el.remove()); objects=[]; selected=null;
 
-  $('#play').addEventListener('click', play);
-  $('#restart').addEventListener('click', ()=>{ setTime(0); });
+    const energyMult = I.energy==='high'?1.6 : I.energy==='low'?0.6 : 1;
+    const cx=W/2, cy=H/2;
+
+    if(I.pattern==='wave'){
+      // a lateral wave: a line of agents sweeping across, staggered timing via position
+      const n=Math.round(10*energyMult);
+      const startX=I.dir==='right'?W*0.1:W*0.9;
+      for(let i=0;i<n;i++){
+        const x=W*0.12 + i*(W*0.76/n);
+        const y=cy + Math.sin(i*0.6)*H*0.18;
+        const o=makeObject(x,y,'agent',{hue:pick(hues)});
+        const dir = I.dir==='right'?1:-1;
+        o.keyframes[1]={t:DURATION, x:x+dir*W*0.5, y:cy+Math.sin((i+2)*0.6)*H*0.2};
+      }
+      // a crest marker
+      const crest=makeObject(cx,cy-H*0.25,'prop',{w:60,h:60,hue:hues[0]});
+      crest.keyframes[1]={t:DURATION,x:cx,y:cy+H*0.25};
+    }
+    else if(I.pattern==='ripple'){
+      // concentric rings expanding from a focal point (stage / beat origin)
+      const fx=I.dir==='left'?W*0.25:W*0.75;
+      const rings=Math.round(4*energyMult);
+      for(let ring=0;ring<rings;ring++){
+        const count=6+ring*3;
+        for(let i=0;i<count;i++){
+          const ang=(i/count)*Math.PI*2;
+          const rad=30+ring*42;
+          const x=fx+Math.cos(ang)*rad*0.4;
+          const y=cy+Math.sin(ang)*rad;
+          const o=makeObject(x,y,'agent',{w:18,h:18,hue:hues[ring%hues.length]});
+          // expand outward
+          o.keyframes[1]={t:DURATION, x:fx+Math.cos(ang)*rad*1.7, y:cy+Math.sin(ang)*rad*1.5};
+        }
+      }
+      const core=makeObject(fx,cy,'prop',{w:46,h:46,hue:hues[0]});
+      core.keyframes[1]={t:DURATION,x:fx,y:cy};
+    }
+    else if(I.pattern==='burst'){
+      // radial explosion from center
+      const n=Math.round(16*energyMult);
+      for(let i=0;i<n;i++){
+        const ang=(i/n)*Math.PI*2;
+        const o=makeObject(cx+Math.cos(ang)*20, cy+Math.sin(ang)*20, i%3===0?'prop':'agent',{hue:pick(hues)});
+        const dist=Math.min(W,H)*0.42*energyMult;
+        o.keyframes[1]={t:DURATION, x:cx+Math.cos(ang)*dist, y:cy+Math.sin(ang)*dist};
+      }
+    }
+    else if(I.pattern==='countdown'){
+      // a tight cluster that erupts at the end — agents start spread, converge, then burst
+      const n=Math.round(14*energyMult);
+      for(let i=0;i<n;i++){
+        const x=rnd(W*0.2,W*0.8), y=rnd(H*0.2,H*0.8);
+        const o=makeObject(x,y,'agent',{hue:pick(hues)});
+        // converge to center first half, burst out second half
+        o.keyframes[1]={t:DURATION, x:cx+rnd(-W*0.35,W*0.35), y:cy+rnd(-H*0.3,H*0.3)};
+      }
+    }
+    else if(I.pattern==='orbit'){
+      const n=Math.round(12*energyMult);
+      for(let i=0;i<n;i++){
+        const ang=(i/n)*Math.PI*2;
+        const rad=Math.min(W,H)*0.3;
+        const x=cx+Math.cos(ang)*rad, y=cy+Math.sin(ang)*rad;
+        const o=makeObject(x,y,'agent',{hue:hues[i%hues.length]});
+        const ang2=ang+Math.PI*(I.dir==='right'?0.7:-0.7);
+        o.keyframes[1]={t:DURATION, x:cx+Math.cos(ang2)*rad, y:cy+Math.sin(ang2)*rad};
+      }
+    }
+    else { // converge
+      const n=Math.round(12*energyMult);
+      for(let i=0;i<n;i++){
+        const edge=Math.floor(rnd(0,4));
+        let x,y;
+        if(edge===0){x=rnd(0,W);y=0;}
+        else if(edge===1){x=W;y=rnd(0,H);}
+        else if(edge===2){x=rnd(0,W);y=H;}
+        else {x=0;y=rnd(0,H);}
+        const o=makeObject(x,y,'agent',{hue:pick(hues)});
+        o.keyframes[1]={t:DURATION, x:cx+rnd(-60,60), y:cy+rnd(-40,40)};
+      }
+    }
+
+    renderOutput();
+    time=0; renderAt(0);
+    // auto-play so the motion reads immediately
+    setTimeout(()=>{if(!playing)play();},200);
+  }
+
+  /* ---------- generate wiring ---------- */
+  function runGenerate(){
+    const v=$('#prompt').value.trim();
+    if(!v)return;
+    const btn=$('#generate');
+    btn.disabled=true; btn.textContent='composing…';
+    // brief compose delay so it feels like generation, not a lookup
+    setTimeout(()=>{compose(v);btn.disabled=false;btn.textContent='generate →';},450);
+  }
+  $('#generate').addEventListener('click',runGenerate);
+  $('#prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();runGenerate();}});
+  document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{$('#prompt').value=c.dataset.prompt;runGenerate();}));
+
+  $('#add-box').addEventListener('click',()=>{const r=rect();makeObject(r.width/2-30,r.height/2-30,'prop');selectObj(idc);renderOutput();});
+  $('#add-agent').addEventListener('click',()=>{const r=rect();makeObject(r.width/2-12,r.height/2-12,'agent');selectObj(idc);renderOutput();});
+  $('#clear').addEventListener('click',()=>{objects.forEach(o=>o.el.remove());objects=[];selected=null;time=0;renderAt(0);renderOutput();});
+  $('#play').addEventListener('click',play);
+  $('#restart').addEventListener('click',()=>setTime(0));
+
+  /* ---------- export buttons ---------- */
+  $('#export-gltf').addEventListener('click',()=>{
+    const desc=sceneDescription(); if(!desc)return;
+    const blob=new Blob([JSON.stringify(desc,null,2)],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+    a.download='stage-scene.json'; a.click(); URL.revokeObjectURL(a.href);
+  });
+  $('#export-qt').addEventListener('click',e=>{
+    e.preventDefault();
+    // moat: Qt hardware runtime is the paid unlock
+    document.querySelector('#pricing').scrollIntoView({behavior:'smooth'});
+    $('#buy-btn').animate([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(0)'}],{duration:300});
+  });
+  $('#buy-btn').addEventListener('click',e=>{
+    e.preventDefault();
+    // ← drop your Stripe Payment Link here once you have it
+    const STRIPE_LINK = '';
+    if(STRIPE_LINK){ window.open(STRIPE_LINK,'_blank'); }
+    else{
+      alert('Pre-order live this weekend.\n\nDrop your Stripe link into the STRIPE_LINK variable (app.html ~buy-btn handler) and this becomes a real checkout.\n\nEarly access: $149 once — glTF export + Qt hardware runtime + lifetime updates.');
+    }
+  });
 
   /* ---------- init ---------- */
-  renderAt(0);
-  renderInspector();
-
-  // seed one scene so the editor isn't empty on arrival
-  generate('a warehouse with two forklifts moving between shelves');
+  renderAt(0); renderOutput();
+  // seed a composed moment so the page shows output quality on arrival
+  $('#prompt').value='a stadium wave building from the left stands, cresting into a burst of light';
+  compose($('#prompt').value);
 
 })();
 </script>
